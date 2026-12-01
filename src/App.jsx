@@ -10,6 +10,7 @@ import AiPredictions from "./Pages/Dashboard/AIPredictions";
 import SmartMap from "./Pages/Dashboard/SmartMap";
 import DashboardLayout from "./Components/Layout/DashboardLayout";
 import TrafficAnalytics from "./Pages/Dashboard/TrafficAnalytics";
+import AdminDashboard from "./Pages/Admin/AdminDashboard";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
 
+      <Route path="/admin" element={<AdminDashboard />} />
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route index element={<Navigate to="overview" replace />} />
         <Route path="overview" element={<Overview />} />

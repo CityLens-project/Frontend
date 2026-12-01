@@ -2,14 +2,39 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import FormField from "./FormField";
+import { loginUser } from "../../Services/authService";
+
 export default function LoginForm() {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate("/dashboard/overview");
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const user = await loginUser(email, password);
+
+      console.log("Logged in user:", user);
+
+      if (user.role === "admin") {
+        navigate("/admin");
+      } else if (user.role === "decision-maker") {
+        navigate("/dashboard/overview");
+      } else {
+        setError("You are not authorized to access this dashboard.");
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -56,11 +81,18 @@ export default function LoginForm() {
           required
         />
 
+        {error && (
+          <p className="text-sm text-red-600" role="alert">
+            {error}
+          </p>
+        )}
+
         <div className="flex items-center justify-between">
           <label className="flex items-center gap-2 text-[13px] text-slate-800">
             <input type="checkbox" className="size-4 accent-primary" />
             Remember me
           </label>
+
           <button
             type="button"
             className="text-[13px] font-medium text-primary hover:underline"
@@ -71,10 +103,11 @@ export default function LoginForm() {
 
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-[18px] py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+          disabled={loading}
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-[18px] py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <ArrowRight size={18} aria-hidden="true" />
-          Log in
+          {loading ? "Logging in..." : "Log in"}
         </button>
 
         <p className="text-center text-[13px] font-semibold text-primary">

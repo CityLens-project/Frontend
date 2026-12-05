@@ -2,7 +2,6 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Landing from './Pages/Landing'
 import Login from './Pages/Login'
-
 import Overview from './Pages/Dashboard/Overview'
 import Complaints from './Pages/Dashboard/Complaints'
 import ComplaintDetails from './Pages/Dashboard/ComplaintDetails'
@@ -12,6 +11,7 @@ import SmartMap from './Pages/Dashboard/SmartMap'
 import DashboardLayout from './Components/Layout/DashboardLayout'
 import TrafficAnalytics from './Pages/Dashboard/TrafficAnalytics'
 import AdminDashboard from './Pages/Admin/AdminDashboard'
+import DssSimulation from "./Pages/Dashboard/DssSimulation"
 
 export default function App() {
   return (
@@ -33,10 +33,7 @@ export default function App() {
           element={<ComplaintDetails />}
         />
         <Route path="smart-map" element={<SmartMap />} />
-        <Route
-          path="decision-support"
-          element={<div>Dss&Simulation</div>}
-        />
+        <Route path="decision-support" element={<DssSimulation />}/>
       </Route>
     </Routes>
   )

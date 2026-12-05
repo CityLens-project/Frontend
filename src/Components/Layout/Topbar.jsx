@@ -12,6 +12,7 @@ function Topbar() {
     '/dashboard/ai-predictions': 'AI predictions',
     '/dashboard/complaints': 'Complaints',
     '/dashboard/smart-map': 'Smart map',
+    "/dashboard/decision-support": "DSS & Simulation",
   }
 
   const pageTitle = location.pathname.startsWith('/dashboard/complaints/')

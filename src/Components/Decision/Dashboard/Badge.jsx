@@ -5,6 +5,7 @@ const tones = {
   warning: 'bg-warning/10 text-amber-700',
   resolved: 'bg-green-50 text-green-700',
   assigned: 'bg-secondary/10 text-secondary',
+  neutral: 'bg-slate-100 text-slate-600',
 }
 
 export default function Badge({ tone = 'primary', children }) {

@@ -1,70 +1,73 @@
-import { useEffect, useState } from "react";
-import { Bell } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useState } from 'react'
+import { Bell } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 
 function Topbar() {
-  const location = useLocation();
+  const location = useLocation()
 
   const pageTitles = {
-    "/dashboard/overview": "Overview",
-    "/dashboard/traffic-analytics": "Traffic analytics",
-    "/dashboard/road-conditions": "Road conditions",
-    "/dashboard/ai-predictions": "AI predictions",
-    "/dashboard/complaints": "Complaints",
-    "/dashboard/smart-map": "Smart map",
-  };
+    '/dashboard/overview': 'Overview',
+    '/dashboard/traffic-analytics': 'Traffic analytics',
+    '/dashboard/road-conditions': 'Road conditions',
+    '/dashboard/ai-predictions': 'AI predictions',
+    '/dashboard/complaints': 'Complaints',
+    '/dashboard/smart-map': 'Smart map',
+    "/dashboard/decision-support": "DSS & Simulation",
+  }
 
-  const pageTitle = pageTitles[location.pathname] || "Overview";
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const pageTitle = location.pathname.startsWith('/dashboard/complaints/')
+    ? 'Complaint Details'
+    : pageTitles[location.pathname] || 'Overview'
+
+  const [currentDate, setCurrentDate] = useState(new Date())
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentDate(new Date());
-    }, 60000);
+      setCurrentDate(new Date())
+    }, 60000)
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
 
-  const formattedDate = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+  const formattedDate = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
     hour12: true,
-  }).format(currentDate).replace(",", " ·");
+  })
+    .format(currentDate)
+    .replace(',', ' ·')
 
   return (
-    <nav className="w-full h-20 bg-white border-b border-gray-200 px-6 md:px-10 lg:px-14 flex items-center justify-between shadow-sm relative z-20">
-
-      <div className="text-[#71829F] text-lg md:text-xl font-medium">
+    <nav className="relative z-20 flex h-20 w-full items-center justify-between border-b border-gray-200 bg-white px-6 shadow-sm md:px-10 lg:px-14">
+      <div className="text-lg font-medium text-[#71829F] md:text-xl">
         Sadat City / {pageTitle}
       </div>
 
       <div className="flex items-center gap-4 md:gap-8">
-
-        <div className="hidden sm:flex items-center justify-center bg-[#EAF7F5] text-[#25A99A] rounded-full px-4 py-2 font-semibold text-sm">
+        <div className="hidden items-center justify-center rounded-full bg-[#EAF7F5] px-4 py-2 text-sm font-semibold text-[#25A99A] sm:flex">
           Live city data
         </div>
 
-        <span className="hidden md:block text-[#71829F] text-base lg:text-lg whitespace-nowrap">
+        <span className="hidden whitespace-nowrap text-base text-[#71829F] md:block lg:text-lg">
           {formattedDate}
         </span>
 
         <button
-          className="text-[#71829F] hover:text-[#25A99A] transition-colors"
+          className="text-[#71829F] transition-colors hover:text-[#25A99A]"
           aria-label="Notifications"
         >
           <Bell size={22} strokeWidth={1.7} />
         </button>
 
-        <div className="w-10 h-10 rounded-full bg-[#EAF7F5] flex items-center justify-center text-[#25A99A] font-semibold text-sm">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF7F5] text-sm font-semibold text-[#25A99A]">
           SM
         </div>
-
       </div>
     </nav>
-  );
+  )
 }
 
-export default Topbar;
+export default Topbar

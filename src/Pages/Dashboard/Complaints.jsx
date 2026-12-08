@@ -1,59 +1,64 @@
+import { useState } from "react";
+import {
+  CircleCheck,
+  Clock,
+  Download,
+  MessageSquare,
+  Search,
+} from "lucide-react";
 
-import { useState } from 'react'
-import { CircleCheck, Clock, Download, MessageSquare, Search } from 'lucide-react'
-
-import PageHeading from '../../Components/Dashboard/PageHeading'
-import StatCard from '../../Components/Dashboard/StatCard'
-import Button from '../../Components/Dashboard/Button'
-import ComplaintTabs from '../../Components/Complaints/ComplaintTabs'
-import ComplaintFilters from '../../Components/Complaints/ComplaintFilters'
-import ComplaintsTable from '../../Components/Complaints/ComplaintsTable'
-import Pagination from '../../Components/Complaints/Pagination'
-import PriorityNotice from '../../Components/Complaints/PriorityNotice'
+import PageHeading from "../../Components/Decision/Dashboard/PageHeading";
+import StatCard from "../../Components/Decision/Dashboard/StatCard";
+import Button from "../../Components/Decision/Dashboard/Button";
+import ComplaintTabs from "../../Components/Decision/Complaints/ComplaintTabs";
+import ComplaintFilters from "../../Components/Decision/Complaints/ComplaintFilters";
+import ComplaintsTable from "../../Components/Decision/Complaints/ComplaintsTable";
+import Pagination from "../../Components/Decision/Complaints/Pagination";
+import PriorityNotice from "../../Components/Decision/Complaints/PriorityNotice";
 
 import {
   DISTRICTS,
   PAGE_SIZE,
   getComplaints,
   getComplaintsSummary,
-} from '../../Data/complaints'
+} from "../../Data/complaints";
 
-import { ComplaintStatus } from '../../Constants/complaintStatus'
-import { toISODate } from '../../Utils/date'
-import { downloadCsv } from '../../Utils/csv'
+import { ComplaintStatus } from "../../Constants/complaintStatus";
+import { toISODate } from "../../Utils/date";
+import { downloadCsv } from "../../Utils/csv";
 
 const initialFilters = {
-  status: 'all',
-  search: '',
-  district: 'all',
-  range: 'all',
-  from: '',
-  to: '',
-}
+  status: "all",
+  search: "",
+  district: "all",
+  range: "all",
+  from: "",
+  to: "",
+};
 
 function resolveDateRange({ range, from, to }) {
-  if (range === 'custom') return { dateFrom: from, dateTo: to }
-  if (range === 'all') return { dateFrom: '', dateTo: '' }
+  if (range === "custom") return { dateFrom: from, dateTo: to };
+  if (range === "all") return { dateFrom: "", dateTo: "" };
 
-  const start = new Date()
-  start.setDate(start.getDate() - (range === '7d' ? 6 : 29))
+  const start = new Date();
+  start.setDate(start.getDate() - (range === "7d" ? 6 : 29));
 
   return {
     dateFrom: toISODate(start),
     dateTo: toISODate(new Date()),
-  }
+  };
 }
 
 export default function Complaints() {
-  const [filters, setFilters] = useState(initialFilters)
-  const [page, setPage] = useState(1)
+  const [filters, setFilters] = useState(initialFilters);
+  const [page, setPage] = useState(1);
 
   const updateFilters = (patch) => {
-    setFilters((current) => ({ ...current, ...patch }))
-    setPage(1)
-  }
+    setFilters((current) => ({ ...current, ...patch }));
+    setPage(1);
+  };
 
-  const { dateFrom, dateTo } = resolveDateRange(filters)
+  const { dateFrom, dateTo } = resolveDateRange(filters);
 
   const query = {
     status: filters.status,
@@ -61,62 +66,65 @@ export default function Complaints() {
     district: filters.district,
     dateFrom,
     dateTo,
-  }
+  };
 
-  const { items, total, counts } = getComplaints({ ...query, page })
-  const summary = getComplaintsSummary()
+  const { items, total, counts } = getComplaints({ ...query, page });
+  const summary = getComplaintsSummary();
 
   const stats = [
     {
-      label: 'Open complaints',
-      value: summary.counts.under_review + summary.counts.assigned + summary.counts.in_progress,
-      context: 'Across all city departments',
+      label: "Open complaints",
+      value:
+        summary.counts.under_review +
+        summary.counts.assigned +
+        summary.counts.in_progress,
+      context: "Across all city departments",
       icon: MessageSquare,
-      iconClassName: 'text-primary',
+      iconClassName: "text-primary",
     },
     {
-      label: 'Under review',
+      label: "Under review",
       value: summary.counts.under_review,
-      context: 'New reports to verify',
+      context: "New reports to verify",
       icon: Search,
-      iconClassName: 'text-warning',
+      iconClassName: "text-warning",
     },
     {
-      label: 'In progress',
+      label: "In progress",
       value: summary.counts.in_progress,
-      context: 'Repair or inspection underway',
+      context: "Repair or inspection underway",
       icon: Clock,
-      iconClassName: 'text-primary',
+      iconClassName: "text-primary",
     },
     {
-      label: 'Total Resolved',
+      label: "Total Resolved",
       value: summary.counts.resolved,
-      context: 'Thanks to your city teams',
+      context: "Thanks to your city teams",
       icon: CircleCheck,
-      iconClassName: 'text-success',
+      iconClassName: "text-success",
     },
-  ]
+  ];
 
   const handleExport = () => {
     const { items: all } = getComplaints({
       ...query,
       page: 1,
       pageSize: Number.MAX_SAFE_INTEGER,
-    })
+    });
 
     downloadCsv(
       `complaints-${toISODate(new Date())}.csv`,
       [
-        'Reference',
-        'Complaint',
-        'Category',
-        'Priority',
-        'Status',
-        'District',
-        'Road',
-        'Submitted',
-        'Assigned department',
-        'Reported by',
+        "Reference",
+        "Complaint",
+        "Category",
+        "Priority",
+        "Status",
+        "District",
+        "Road",
+        "Submitted",
+        "Assigned department",
+        "Reported by",
       ],
       all.map((c) => [
         c.reference,
@@ -127,11 +135,11 @@ export default function Complaints() {
         c.location.district,
         c.location.road,
         c.submittedAt,
-        c.assignedDepartment ?? '',
+        c.assignedDepartment ?? "",
         c.reportedBy.name,
       ]),
-    )
-  }
+    );
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -178,5 +186,5 @@ export default function Complaints() {
 
       <PriorityNotice count={summary.highPriorityRoadIssues} />
     </div>
-  )
+  );
 }

@@ -2,27 +2,7 @@ import { NavLink } from "react-router-dom";
 import logoIcon from "../../assets/citylens_icon.png";
 import logoText from "../../assets/citylens_text_transparent.png";
 
-import {
-  LayoutDashboard,
-  ChartNoAxesColumnIncreasing,
-  Route,
-  Sparkles,
-  MessageSquare,
-  Map,
-  FlaskConical,
-} from "lucide-react";
-
-function Sidebar() {
-  const navItems = [
-    { name: "Overview", path: "/dashboard/overview", icon: LayoutDashboard },
-    { name: "Traffic analytics", path: "/dashboard/traffic-analytics", icon: ChartNoAxesColumnIncreasing },
-    { name: "Road conditions", path: "/dashboard/road-conditions", icon: Route },
-    { name: "AI predictions", path: "/dashboard/ai-predictions", icon: Sparkles },
-    { name: "Complaints", path: "/dashboard/complaints", icon: MessageSquare },
-    { name: "Open smart map", path: "/dashboard/smart-map", icon: Map },
-    { name: "DSS & Simulation", path: "/dashboard/decision-support", icon: FlaskConical },
-  ];
-
+function Sidebar({ userName, userRole, navItems }) {
   return (
     <aside className="w-[250px] min-w-[250px] min-h-screen bg-white flex flex-col px-5 py-6 border-r border-gray-200 shadow-sm relative z-10">
 
@@ -51,6 +31,7 @@ function Sidebar() {
             <NavLink
               key={item.path}
               to={item.path}
+              end={item.end}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 min-h-[55px]
                 rounded-xl transition-all duration-200
@@ -70,11 +51,11 @@ function Sidebar() {
 
       <div className="mt-auto px-3">
         <h3 className="text-[#263445] text-[17px] font-semibold">
-          Sara Mahmoud
+          {userName}
         </h3>
 
         <p className="text-[#71829F] text-[14px] mt-1">
-          City administrator
+          {userRole}
         </p>
       </div>
     </aside>

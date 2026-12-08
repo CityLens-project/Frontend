@@ -1,27 +1,26 @@
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
-import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-
-import PageHeading from '../../Components/Dashboard/PageHeading'
-import ForecastStats from '../../Components/AiPredictions/ForecastStats'
-import CongestionChart from '../../Components/AiPredictions/CongestionChart'
-import NextStepCard from '../../Components/AiPredictions/NextStepCard'
-import CongestionComparison from '../../Components/AiPredictions/CongestionComparison'
-import PredictionCoverage from '../../Components/AiPredictions/PredictionCoverage'
-import PredictedHotspots from '../../Components/AiPredictions/PredictedHotspots'
-import ForecastNotice from '../../Components/AiPredictions/ForecastNotice'
+import PageHeading from "../../Components/Decision/Dashboard/PageHeading";
+import ForecastStats from "../../Components/Decision/AiPredictions/ForecastStats";
+import CongestionChart from "../../Components/Decision/AiPredictions/CongestionChart";
+import NextStepCard from "../../Components/Decision/AiPredictions/NextStepCard";
+import CongestionComparison from "../../Components/Decision/AiPredictions/CongestionComparison";
+import PredictionCoverage from "../../Components/Decision/AiPredictions/PredictionCoverage";
+import PredictedHotspots from "../../Components/Decision/AiPredictions/PredictedHotspots";
+import ForecastNotice from "../../Components/Decision/AiPredictions/ForecastNotice";
 
 import {
   FORECAST_WINDOWS,
   ROADS,
   getAiPredictions,
-} from '../../Data/aiPredictions'
+} from "../../Data/aiPredictions";
 
 export default function AiPredictions() {
-  const [forecastWindow, setForecastWindow] = useState('6')
-  const [selectedRoad, setSelectedRoad] = useState('All roads')
+  const [forecastWindow, setForecastWindow] = useState("6");
+  const [selectedRoad, setSelectedRoad] = useState("All roads");
 
-  const predictions = getAiPredictions(forecastWindow, selectedRoad)
+  const predictions = getAiPredictions(forecastWindow, selectedRoad);
 
   return (
     <div className="flex flex-col gap-6">
@@ -91,5 +90,5 @@ export default function AiPredictions() {
       <PredictedHotspots hotspots={predictions.hotspots} />
       <ForecastNotice />
     </div>
-  )
+  );
 }

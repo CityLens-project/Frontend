@@ -1,21 +1,23 @@
-import { Link } from 'react-router-dom'
-import Badge from '../Dashboard/Badge'
-import { ComplaintStatus } from '../../Constants/complaintStatus'
+import { Link } from "react-router-dom";
+import Badge from "../Dashboard/Badge";
+import { ComplaintStatus } from "../../../Constants/complaintStatus";
 
-const headers = ['Reference', 'Complaint', 'Location', 'Submitted', 'Status']
+const headers = ["Reference", "Complaint", "Location", "Submitted", "Status"];
 
 const formatDate = (iso) =>
-  new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(iso))
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
 
 export default function RecentComplaints({ complaints, total }) {
   return (
     <section className="flex min-w-0 flex-col gap-[18px] rounded-2xl border border-slate-200 bg-white p-card shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-800">Recent citizen complaints</h2>
+      <h2 className="text-lg font-semibold text-slate-800">
+        Recent citizen complaints
+      </h2>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[13px] leading-[1.45] text-slate-500">
@@ -42,22 +44,28 @@ export default function RecentComplaints({ complaints, total }) {
           </thead>
           <tbody>
             {complaints.map((c) => {
-              const status = ComplaintStatus[c.status]
+              const status = ComplaintStatus[c.status];
               return (
                 <tr key={c.id} className="h-[68px]">
-                  <td className="px-4 text-xs font-medium text-primary">{c.reference}</td>
-                  <td className="px-4 text-[13px] font-medium text-slate-800">{c.title}</td>
+                  <td className="px-4 text-xs font-medium text-primary">
+                    {c.reference}
+                  </td>
+                  <td className="px-4 text-[13px] font-medium text-slate-800">
+                    {c.title}
+                  </td>
                   <td className="px-4 text-xs text-slate-500">{c.location}</td>
-                  <td className="px-4 text-xs text-slate-500">{formatDate(c.submittedAt)}</td>
+                  <td className="px-4 text-xs text-slate-500">
+                    {formatDate(c.submittedAt)}
+                  </td>
                   <td className="px-4">
                     <Badge tone={status.tone}>{status.label}</Badge>
                   </td>
                 </tr>
-              )
+              );
             })}
           </tbody>
         </table>
       </div>
     </section>
-  )
+  );
 }

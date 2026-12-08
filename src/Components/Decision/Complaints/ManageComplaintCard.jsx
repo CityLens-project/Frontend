@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Save } from 'lucide-react'
 
-import { DEPARTMENTS } from '../../Data/complaints'
+import { DEPARTMENTS } from '../../../Data/complaints'
 
 const STATUS_OPTIONS = [
   { value: 'under_review', label: 'Under review' },

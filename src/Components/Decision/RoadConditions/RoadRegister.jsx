@@ -1,11 +1,16 @@
-import { Search, RotateCcw } from 'lucide-react'
-import Badge from '../Dashboard/Badge'
-import Button from '../Dashboard/Button'
-import Pagination from '../Dashboard/Pagination'
-import { RoadCondition, RoadPriority, ROAD_CONDITION_OPTIONS, ROAD_PRIORITY_OPTIONS } from '../../Constants/roadCondition'
+import { Search, RotateCcw } from "lucide-react";
+import Badge from "../Dashboard/Badge";
+import Button from "../Dashboard/Button";
+import Pagination from "../Dashboard/Pagination";
+import {
+  RoadCondition,
+  RoadPriority,
+  ROAD_CONDITION_OPTIONS,
+  ROAD_PRIORITY_OPTIONS,
+} from "../../../Constants/roadCondition";
 
 const inputClassName =
-  'h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10'
+  "h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10";
 
 function FilterSelect({ label, value, options, onChange }) {
   return (
@@ -24,21 +29,21 @@ function FilterSelect({ label, value, options, onChange }) {
         ))}
       </select>
     </label>
-  )
+  );
 }
 
 function PriorityBadge({ priority }) {
-  const config = RoadPriority[priority]
+  const config = RoadPriority[priority];
 
-  if (priority === 'low') {
+  if (priority === "low") {
     return (
       <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600">
         {config.label}
       </span>
-    )
+    );
   }
 
-  return <Badge tone={config.tone}>{config.label}</Badge>
+  return <Badge tone={config.tone}>{config.label}</Badge>;
 }
 
 export default function RoadRegister({
@@ -51,24 +56,22 @@ export default function RoadRegister({
   onPageChange,
 }) {
   const hasActiveFilters =
-    filters.search !== '' ||
-    filters.condition !== 'all' ||
-    filters.priority !== 'all'
+    filters.search !== "" ||
+    filters.condition !== "all" ||
+    filters.priority !== "all";
 
   const resetFilters = () => {
     onFiltersChange({
-      search: '',
-      condition: 'all',
-      priority: 'all',
-    })
-  }
+      search: "",
+      condition: "all",
+      priority: "all",
+    });
+  };
 
   return (
     <section className="flex min-w-0 flex-col gap-[18px] rounded-2xl border border-slate-200 bg-white p-card shadow-sm">
       <div>
-        <h2 className="text-lg font-semibold text-slate-800">
-          Road register
-        </h2>
+        <h2 className="text-lg font-semibold text-slate-800">Road register</h2>
         <p className="mt-1 text-[13px] leading-[1.45] text-slate-500">
           Review road conditions and maintenance priorities across Sadat City.
         </p>
@@ -129,12 +132,12 @@ export default function RoadRegister({
           <thead>
             <tr className="border-b border-slate-200">
               {[
-                'Reference',
-                'Road',
-                'District',
-                'Issue type',
-                'Condition',
-                'Priority',
+                "Reference",
+                "Road",
+                "District",
+                "Issue type",
+                "Condition",
+                "Priority",
               ].map((heading) => (
                 <th
                   key={heading}
@@ -169,7 +172,7 @@ export default function RoadRegister({
                   </td>
 
                   <td className="whitespace-nowrap px-3 py-4 text-sm text-slate-600">
-                    {road.issueType ?? '—'}
+                    {road.issueType ?? "—"}
                   </td>
 
                   <td className="whitespace-nowrap px-3 py-4">
@@ -207,5 +210,5 @@ export default function RoadRegister({
         itemLabel="roads"
       />
     </section>
-  )
+  );
 }

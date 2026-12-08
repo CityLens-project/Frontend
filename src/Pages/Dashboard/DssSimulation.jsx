@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import {
   Download,
@@ -11,6 +12,9 @@ import SimulationSetup from "../../Components/Dss/SimulationSetup"
 import SimulationResults from "../../Components/Dss/SimulationResults"
 import CongestionChart from "../../Components/Dss/CongestionChart"
 import BeforeAfterBars from "../../Components/Dss/BeforeAfterBars"
+import GeographicalImpact from "../../Components/Dss/GeographicalImpact"
+import ScenarioComparison from "../../Components/Dss/ScenarioComparison"
+import DecisionSummary from "../../Components/Dss/DecisionSummary"
 
 import {
   initialSimulation,
@@ -173,6 +177,36 @@ export default function DssSimulation() {
 
   const metrics = result.metrics
 
+  const comparisonScenarios = [
+    {
+      ...initialSimulation,
+      name: "Scenario A",
+      description: "Road closure - Saad Ibn Abi Waqqas",
+    },
+    {
+      ...runSimulation(
+        {
+          ...params,
+          scenarioType: "rerouting",
+        },
+        2,
+      ),
+      name: "Scenario B",
+      description: "Traffic rerouting",
+    },
+    {
+      ...runSimulation(
+        {
+          ...params,
+          scenarioType: "closure",
+        },
+        3,
+      ),
+      name: "Scenario C",
+      description: "Road closure",
+    },
+  ]
+
   return (
     <main className="min-h-full bg-[#F5F7FB] px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1600px] space-y-5">
@@ -246,15 +280,29 @@ export default function DssSimulation() {
           />
         </div>
 
-<div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
-  <CongestionChart
-    data={result.chartData}
-  />
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
+          <CongestionChart
+            data={result.chartData}
+          />
 
-  <BeforeAfterBars
-    metrics={metrics}
-  />
-</div>
+          <BeforeAfterBars
+            metrics={metrics}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+          <GeographicalImpact
+            result={result}
+          />
+
+          <ScenarioComparison
+            scenarios={comparisonScenarios}
+          />
+        </div>
+
+        <DecisionSummary
+          scenarios={comparisonScenarios}
+        />
 
       </div>
     </main>

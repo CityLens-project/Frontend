@@ -9,5 +9,7 @@ export const formatTimestamp = (iso) =>
     minute: '2-digit',
     hour12: false,
   })
+export const formatLongDate = (iso) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
 export const minutesAgo = (iso) => Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000))

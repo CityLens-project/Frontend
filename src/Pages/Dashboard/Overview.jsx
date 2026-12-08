@@ -1,20 +1,20 @@
-import { Car, CircleCheck, MessageSquare, TriangleAlert } from 'lucide-react'
-import PageHeading from '../../Components/Dashboard/PageHeading'
-import StatCard from '../../Components/Dashboard/StatCard'
-import TrafficChart from '../../Components/Overview/TrafficChart'
-import RoadHealthCard from '../../Components/Overview/RoadHealthCard'
-import RecentComplaints from '../../Components/Overview/RecentComplaints'
-import { overviewData } from '../../Data/overview'
+import { Car, CircleCheck, MessageSquare, TriangleAlert } from "lucide-react";
+import PageHeading from "../../Components/Decision/Dashboard/PageHeading";
+import StatCard from "../../Components/Decision/Dashboard/StatCard";
+import TrafficChart from "../../Components/Decision/Overview/TrafficChart";
+import RoadHealthCard from "../../Components/Decision/Overview/RoadHealthCard";
+import RecentComplaints from "../../Components/Decision/Overview/RecentComplaints";
+import { overviewData } from "../../Data/overview";
 
 const statIcons = {
-  avgSpeed: { icon: Car, className: 'text-primary' },
-  roadsNeedingAttention: { icon: TriangleAlert, className: 'text-warning' },
-  openComplaints: { icon: MessageSquare, className: 'text-primary' },
-  reportsResolved: { icon: CircleCheck, className: 'text-success' },
-}
+  avgSpeed: { icon: Car, className: "text-primary" },
+  roadsNeedingAttention: { icon: TriangleAlert, className: "text-warning" },
+  openComplaints: { icon: MessageSquare, className: "text-primary" },
+  reportsResolved: { icon: CircleCheck, className: "text-success" },
+};
 
 export default function Overview() {
-  const { stats, trafficSeries, roadHealth, recentComplaints } = overviewData
+  const { stats, trafficSeries, roadHealth, recentComplaints } = overviewData;
 
   return (
     <div className="flex flex-col gap-6">
@@ -44,6 +44,5 @@ export default function Overview() {
         total={recentComplaints.total}
       />
     </div>
-  )
+  );
 }
-

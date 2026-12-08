@@ -1,76 +1,73 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState } from "react";
 
-import PageHeading from '../../Components/Dashboard/PageHeading'
-import MapFilters from '../../Components/SmartMap/MapFilters'
-import CityMap from '../../Components/SmartMap/CityMap'
-import MapLayers from '../../Components/SmartMap/MapLayers'
-import SelectedRoadPanel from '../../Components/SmartMap/SelectedRoadPanel'
-import MapLegend from '../../Components/SmartMap/MapLegend'
+import PageHeading from "../../Components/Decision/Dashboard/PageHeading";
+import MapFilters from "../../Components/Decision/SmartMap/MapFilters";
+import CityMap from "../../Components/Decision/SmartMap/CityMap";
+import MapLayers from "../../Components/Decision/SmartMap/MapLayers";
+import SelectedRoadPanel from "../../Components/Decision/SmartMap/SelectedRoadPanel";
+import MapLegend from "../../Components/Decision/SmartMap/MapLegend";
 
-import {
-  roads,
-  INITIAL_LAYERS,
-} from '../../Data/smartMap'
+import { roads, INITIAL_LAYERS } from "../../Data/smartMap";
 
 export default function SmartMap() {
   const [filters, setFilters] = useState({
-    district: 'All districts',
-    date: 'Today',
-    traffic: 'All traffic statuses',
-    damage: 'All damage severities',
-  })
+    district: "All districts",
+    date: "Today",
+    traffic: "All traffic statuses",
+    damage: "All damage severities",
+  });
 
-  const [layers, setLayers] = useState(INITIAL_LAYERS)
-  const [selectedRoad, setSelectedRoad] = useState(roads[0])
+  const [layers, setLayers] = useState(INITIAL_LAYERS);
+  const [selectedRoad, setSelectedRoad] = useState(roads[0]);
 
   const filteredRoads = useMemo(() => {
     return roads.filter((road) => {
       const districtMatch =
-        filters.district === 'All districts' ||
-        road.district === filters.district
+        filters.district === "All districts" ||
+        road.district === filters.district;
 
       const trafficMatch =
-        filters.traffic === 'All traffic statuses' ||
-        road.traffic === filters.traffic
+        filters.traffic === "All traffic statuses" ||
+        road.traffic === filters.traffic;
 
       const damageMatch =
-        filters.damage === 'All damage severities' ||
-        road.damage === filters.damage
+        filters.damage === "All damage severities" ||
+        road.damage === filters.damage;
 
-      return districtMatch && trafficMatch && damageMatch
-    })
-  }, [filters])
+      return districtMatch && trafficMatch && damageMatch;
+    });
+  }, [filters]);
 
   const visibleSelectedRoad = filteredRoads.find(
-    (road) => road.id === selectedRoad?.id
-  )
+    (road) => road.id === selectedRoad?.id,
+  );
 
   const handleFilterChange = (name, value) => {
     setFilters((prev) => ({
       ...prev,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const handleResetFilters = () => {
     setFilters({
-      district: 'All districts',
-      date: 'Today',
-      traffic: 'All traffic statuses',
-      damage: 'All damage severities',
-    })
-  }
+      district: "All districts",
+      date: "Today",
+      traffic: "All traffic statuses",
+      damage: "All damage severities",
+    });
+  };
 
   const handleLayerToggle = (layerName) => {
     setLayers((prev) => ({
       ...prev,
       [layerName]: !prev[layerName],
-    }))
-  }
+    }));
+  };
 
   const handleRoadSelect = (road) => {
-    setSelectedRoad(road)
-  }
+    setSelectedRoad(road);
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -94,10 +91,7 @@ export default function SmartMap() {
         />
 
         <div className="flex flex-col gap-5">
-          <MapLayers
-            layers={layers}
-            onToggle={handleLayerToggle}
-          />
+          <MapLayers layers={layers} onToggle={handleLayerToggle} />
 
           <SelectedRoadPanel
             road={visibleSelectedRoad}
@@ -108,5 +102,5 @@ export default function SmartMap() {
 
       <MapLegend />
     </div>
-  )
+  );
 }

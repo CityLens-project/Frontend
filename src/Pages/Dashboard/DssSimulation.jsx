@@ -8,13 +8,13 @@ import {
   Route,
 } from "lucide-react"
 
-import SimulationSetup from "../../Components/Dss/SimulationSetup"
-import SimulationResults from "../../Components/Dss/SimulationResults"
-import CongestionChart from "../../Components/Dss/CongestionChart"
-import BeforeAfterBars from "../../Components/Dss/BeforeAfterBars"
-import GeographicalImpact from "../../Components/Dss/GeographicalImpact"
-import ScenarioComparison from "../../Components/Dss/ScenarioComparison"
-import DecisionSummary from "../../Components/Dss/DecisionSummary"
+import SimulationSetup from "../../Components/Decision/Dss/SimulationSetup"
+import SimulationResults from "../../Components/Decision/Dss/SimulationResults"
+import CongestionChart from "../../Components/Decision/Dss/CongestionChart"
+import BeforeAfterBars from "../../Components/Decision/Dss/BeforeAfterBars"
+import GeographicalImpact from "../../Components/Decision/Dss/GeographicalImpact"
+import ScenarioComparison from "../../Components/Decision/Dss/ScenarioComparison"
+import DecisionSummary from "../../Components/Decision/Dss/DecisionSummary"
 
 import {
   initialSimulation,

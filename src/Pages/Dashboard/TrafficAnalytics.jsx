@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react"
 import { Download } from "lucide-react"
 
-import TrafficFilters from "../../Components/TrafficAnalytics/TrafficFilters"
-import TrafficStats from "../../Components/TrafficAnalytics/TrafficStats"
-import CongestionChart from "../../Components/TrafficAnalytics/CongestionChart"
-import PeakTrafficHours from "../../Components/TrafficAnalytics/PeakTrafficHours"
-import DistrictCongestion from "../../Components/TrafficAnalytics/DistrictCongestion"
-import TrafficDistribution from "../../Components/TrafficAnalytics/TrafficDistribution"
-import RoadTrafficTable from "../../Components/TrafficAnalytics/RoadTrafficTable"
+import TrafficFilters from "../../Components/Decision/TrafficAnalytics/TrafficFilters"
+import TrafficStats from "../../Components/Decision/TrafficAnalytics/TrafficStats"
+import CongestionChart from "../../Components/Decision/TrafficAnalytics/CongestionChart"
+import PeakTrafficHours from "../../Components/Decision/TrafficAnalytics/PeakTrafficHours"
+import DistrictCongestion from "../../Components/Decision/TrafficAnalytics/DistrictCongestion"
+import TrafficDistribution from "../../Components/Decision/TrafficAnalytics/TrafficDistribution"
+import RoadTrafficTable from "../../Components/Decision/TrafficAnalytics/RoadTrafficTable"
 
 import { getTrafficData } from "../../Data/trafficAnalytics"
 

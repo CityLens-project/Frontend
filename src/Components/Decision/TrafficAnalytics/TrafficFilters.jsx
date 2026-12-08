@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronDown} from "lucide-react"
-import { districts } from "../../Data/trafficAnalytics"
+import { districts } from "../../../Data/trafficAnalytics"
 
 function FilterDropdown({ value, options, onChange }) {
   return (

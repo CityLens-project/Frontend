@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 
 import Badge from '../Dashboard/Badge'
-import { ComplaintStatus } from '../../Constants/complaintStatus'
-import { formatDate } from '../../Utils/date'
+import { ComplaintStatus } from '../../../Constants/complaintStatus'
+import { formatDate } from '../../../Utils/date'
 
 const columns = [
   { label: 'Reference', className: 'w-[100px]' },

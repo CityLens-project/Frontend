@@ -4,7 +4,7 @@ import {
   DISTRICTS,
   TRAFFIC_STATUSES,
   DAMAGE_SEVERITIES,
-} from '../../Data/smartMap'
+} from '../../../Data/smartMap'
 
 function FilterSelect({ label, value, options, onChange }) {
   return (

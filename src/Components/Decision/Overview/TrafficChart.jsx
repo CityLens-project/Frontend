@@ -6,17 +6,19 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-} from 'recharts'
-import Badge from '../Dashboard/Badge'
+} from "recharts";
+import Badge from "../Dashboard/Badge";
 
-const xTicks = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00']
-const yTicks = [0, 25, 50, 75, 100]
-const axisTick = { fontSize: 11, fill: '#64748b' }
+const xTicks = ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00", "23:00"];
+const yTicks = [0, 25, 50, 75, 100];
+const axisTick = { fontSize: 11, fill: "#64748b" };
 
 export default function TrafficChart({ data }) {
   return (
     <section className="flex min-w-0 flex-col gap-[18px] rounded-2xl border border-slate-200 bg-white p-card shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-800">Traffic through the day</h2>
+      <h2 className="text-lg font-semibold text-slate-800">
+        Traffic through the day
+      </h2>
       <p className="text-[13px] leading-[1.45] text-slate-500">
         Citywide congestion index · Lower is better
       </p>
@@ -26,7 +28,10 @@ export default function TrafficChart({ data }) {
         aria-label="Chart of the citywide congestion index through the day, today compared with yesterday"
       >
         <ResponsiveContainer width="100%" height={210}>
-          <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+          <AreaChart
+            data={data}
+            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
+          >
             <CartesianGrid vertical={false} stroke="#e2e8f0" />
             <XAxis
               dataKey="hour"
@@ -48,9 +53,9 @@ export default function TrafficChart({ data }) {
             <Tooltip
               contentStyle={{
                 borderRadius: 12,
-                border: '1px solid #e2e8f0',
+                border: "1px solid #e2e8f0",
                 fontSize: 12,
-                boxShadow: 'none',
+                boxShadow: "none",
               }}
             />
             <Area
@@ -82,5 +87,5 @@ export default function TrafficChart({ data }) {
         <Badge tone="success">Yesterday</Badge>
       </div>
     </section>
-  )
+  );
 }

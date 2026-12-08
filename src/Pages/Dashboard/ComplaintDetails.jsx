@@ -1,41 +1,41 @@
-import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
-import PageHeading from '../../Components/Dashboard/PageHeading'
-import ComplaintInfoCard from '../../Components/Complaints/ComplaintInfoCard'
-import ActivityTimeline from '../../Components/Complaints/ActivityTimeline'
-import ManageComplaintCard from '../../Components/Complaints/ManageComplaintCard'
-import ReportedLocationCard from '../../Components/Complaints/ReportedLocationCard'
+import PageHeading from "../../Components/Decision/Dashboard/PageHeading";
+import ComplaintInfoCard from "../../Components/Decision/Complaints/ComplaintInfoCard";
+import ActivityTimeline from "../../Components/Decision/Complaints/ActivityTimeline";
+import ManageComplaintCard from "../../Components/Decision/Complaints/ManageComplaintCard";
+import ReportedLocationCard from "../../Components/Decision/Complaints/ReportedLocationCard";
 
 import {
   getComplaintById,
   getCitizenComplaintCount,
   updateComplaint,
-} from '../../Data/complaints'
+} from "../../Data/complaints";
 
-import { ComplaintStatus } from '../../Constants/complaintStatus'
+import { ComplaintStatus } from "../../Constants/complaintStatus";
 
 export default function ComplaintDetails() {
-  const { id } = useParams()
-  const navigate = useNavigate()
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  const [complaint, setComplaint] = useState(() => getComplaintById(id))
+  const [complaint, setComplaint] = useState(() => getComplaintById(id));
 
   const handleSave = (updates) => {
-    const updatedComplaint = updateComplaint(id, updates)
+    const updatedComplaint = updateComplaint(id, updates);
 
     if (!updatedComplaint) {
       return {
         success: false,
-        error: 'Complaint could not be found.',
-      }
+        error: "Complaint could not be found.",
+      };
     }
 
-    setComplaint({ ...updatedComplaint })
+    setComplaint({ ...updatedComplaint });
 
-    return { success: true }
-  }
+    return { success: true };
+  };
 
   if (!complaint) {
     return (
@@ -47,20 +47,20 @@ export default function ComplaintDetails() {
           The requested complaint does not exist or is no longer available.
         </p>
         <button
-          onClick={() => navigate('/dashboard/complaints')}
+          onClick={() => navigate("/dashboard/complaints")}
           className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white"
         >
           <ArrowLeft size={16} />
           Back to complaints
         </button>
       </div>
-    )
+    );
   }
 
-  const status = ComplaintStatus[complaint.status]
+  const status = ComplaintStatus[complaint.status];
   const citizenComplaintCount = getCitizenComplaintCount(
     complaint.reportedBy.name,
-  )
+  );
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -68,7 +68,7 @@ export default function ComplaintDetails() {
         <div className="flex items-start gap-3">
           <button
             type="button"
-            onClick={() => navigate('/dashboard/complaints')}
+            onClick={() => navigate("/dashboard/complaints")}
             aria-label="Back to complaints"
             className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
           >
@@ -88,13 +88,13 @@ export default function ComplaintDetails() {
 
               <span
                 className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                  status.tone === 'warning'
-                    ? 'bg-amber-50 text-amber-700'
-                    : status.tone === 'assigned'
-                      ? 'bg-violet-50 text-violet-700'
-                      : status.tone === 'primary'
-                        ? 'bg-blue-50 text-blue-700'
-                        : 'bg-emerald-50 text-emerald-700'
+                  status.tone === "warning"
+                    ? "bg-amber-50 text-amber-700"
+                    : status.tone === "assigned"
+                      ? "bg-violet-50 text-violet-700"
+                      : status.tone === "primary"
+                        ? "bg-blue-50 text-blue-700"
+                        : "bg-emerald-50 text-emerald-700"
                 }`}
               >
                 {status.label}
@@ -125,5 +125,5 @@ export default function ComplaintDetails() {
         </div>
       </div>
     </div>
-  )
+  );
 }

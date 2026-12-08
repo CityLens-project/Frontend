@@ -4,7 +4,7 @@ import {
   roads,
   scenarioTypes,
   volumeAssumptions,
-} from "../../Data/dss"
+} from "../../../Data/dss"
 
 export default function SimulationSetup({
   params,

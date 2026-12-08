@@ -7,7 +7,7 @@ import PredictionMarker from './PredictionMarker'
 import {
   complaints,
   predictions,
-} from '../../Data/smartMap'
+} from '../../../Data/smartMap'
 
 const trafficColors = {
   Clear: '#059669',
